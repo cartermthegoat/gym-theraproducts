@@ -7,9 +7,20 @@ let { data } = $props();
 
 <p>We have {data.products.length} products.</p>
 
-<pre>{JSON.stringify(data.products, null, 2)}</pre>
 
+{#if data.products.length === 0}
+<p> No products here! Check back later</p>
+{:else}
+<ul>
+{#each data.products as product}
+    <li>{product.name}: ${product.price}
+    </li>
+{#if product.image}
+    <img src={product.image} alt={product.name} class="w-32" />
+    {:else}
+    <div class="w-32 h-32 bg-base-300 grid place-items-center">No image yet</div>
+    {/if}
+    {/each}
+</ul>
 
-<p> {data.products[0].name}:
-    ${data.products[0].price}
-</p>
+{/if}
