@@ -12,7 +12,7 @@ import ProductCard from '#lib/ProductCard.svelte';
 {#if data.products.length === 0}
 <p> No products here! Check back later</p>
 {:else}
-<div class="grid gap-4">
+<div class="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
 {#each data.products as product}
     <ProductCard product={product} />
     {/each}

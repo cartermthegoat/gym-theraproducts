@@ -1,7 +1,9 @@
+@import '@fontsource-variable/roboto';
 @import 'tailwindcss';
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
+
   name: "gym theraproducts";
   default: true;
   prefersdark: false;
@@ -35,3 +37,8 @@
   --depth: 1;
   --noise: 0;
 }
+@theme {
+  --font-sans: "Roboto Variable", sans-serif;
+  --font-heading: "VT323", monospace;
+}
+h1, h2, h3{ font-family: var(--font-heading); letter-spacing: 0.02em;}
